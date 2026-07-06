@@ -1,0 +1,262 @@
+export const personal = {
+  name: 'Vikhyat Singh',
+  title: 'Software Engineer',
+  tagline: 'Building performant, accessible, and secure web experiences with React & TypeScript.',
+  bio: `I'm a Software Engineer with 3+ years of experience crafting high-performance web applications. I specialize in React ecosystems, TypeScript, and frontend architecture. Currently building a GenAI Data Security platform at Concentric AI. I care deeply about developer experience, accessibility, and creating UI that feels delightful to use.`,
+  location: 'Bangalore, India',
+  email: 'vikhyatsingh628@gmail.com',
+  phone: '+91-8102329080',
+  availableForWork: true,
+  links: {
+    github: 'https://github.com/vikhyatsingh123',
+    linkedin: 'https://linkedin.com/in/vikhyat-singh-337777197',
+    twitter: 'https://twitter.com/vikhyatsingh628',
+    resume: '/resume.pdf',
+  },
+};
+
+export const experiences = [
+  {
+    id: 1,
+    company: 'Concentric AI',
+    role: 'Software Engineer',
+    period: 'April 2026 – Present',
+    location: 'Bangalore, India',
+    description:
+      'Architecting and developing a GenAI Data Security platform enabling enterprise governance and compliance across 520+ AI applications including ChatGPT, Claude, Gemini, Perplexity, and Copilot.',
+    highlights: [
+      'Developed a Plasmo + React + TypeScript Chrome extension that intercepts prompts, file uploads, and drag-and-drop interactions — enforcing DLP policies before sensitive data leaves the browser',
+      'Designed policy-driven enforcement workflows with Allow, Warn, Block, and Redact actions, integrating content evaluation APIs to detect PII, PHI, secrets, and sensitive enterprise data',
+      'Built investigation and audit dashboards covering 520+ AI apps, 7k+ policy violations, and 20k+ AI conversations — with semantic search, conversation drilldowns, and exportable compliance reports',
+      'Drove frontend code quality by establishing reusable component architecture and optimizing rendering performance for data-intensive dashboard modules',
+    ],
+    tech: ['React', 'TypeScript', 'Plasmo', 'Chrome Extension', 'Tailwind CSS', 'REST APIs'],
+    logo: 'C',
+    color: 'from-violet-500 to-indigo-600',
+  },
+  {
+    id: 2,
+    company: '314e Corporation',
+    role: 'Software Engineer',
+    period: 'June 2023 – April 2026',
+    location: 'Bangalore, India',
+    description:
+      'Built complex frontend systems — an in-browser video editor, enterprise-grade component library, and a company-wide Launchpad platform — with a strong focus on performance, testing, and developer tooling.',
+    highlights: [
+      'Architected an in-browser video editor from scratch using Fabric.js with interactive annotations, frame navigation, video/transcript trimming, and undo/redo — no external editing libraries',
+      'Optimized large-scale data rendering via AG Grid virtualization (10K+ records) and OPFS-backed storage, offloading processing to Web Workers — improving UI responsiveness by 30%',
+      'Led end-to-end development of Launchpad, now used company-wide for client onboarding, billing, and provisioning — featuring real-time SSE updates',
+      'Achieved 85%+ test coverage using Vitest and Playwright; created custom ESLint rules that standardized code quality across all frontend teams',
+    ],
+    tech: ['React', 'TypeScript', 'Fabric.js', 'AG Grid', 'Tailwind CSS', 'Zustand', 'Playwright', 'Vite', 'Webpack'],
+    logo: '3',
+    color: 'from-blue-500 to-cyan-600',
+  },
+];
+
+export const skills = {
+  core: [
+    { name: 'React / Redux', level: 95 },
+    { name: 'TypeScript', level: 93 },
+    { name: 'CSS / Tailwind CSS', level: 98 },
+    { name: 'Zustand / React Query', level: 88 },
+    { name: 'Testing (Vitest / Playwright)', level: 85 },
+    { name: 'Fabric.js / Canvas', level: 85 },
+  ],
+  tools: [
+    'Vite', 'Webpack', 'BiomeJS', 'ESLint', 'Prettier',
+    'Git', 'GitHub Actions', 'SonarQube', 'Plasmo',
+    'AG Grid', 'Ant Design', 'Lodash', 'React Router',
+    'Figma', 'Chrome DevTools', 'Extension development', 'REST APIs',
+  ],
+  softSkills: [
+    'Frontend architecture', 'Component system design', 'Performance optimization',
+    'Cross-browser compatibility', 'Accessibility (WCAG)', 'Code review',
+    'REST API integration', 'Custom ESLint tooling',
+  ],
+};
+
+export const projects = [
+  {
+    id: 1,
+    name: 'FabriPix',
+    description:
+      'A lightweight (88.4 KB gzipped) image-editing npm package with 3K+ weekly downloads. Features a rich annotation system — crop, blur, zoom, pan, undo/redo, shapes, callouts, emojis, and freehand drawing — exposed via a clean prop-driven API.',
+    tags: ['React', 'TypeScript', 'Fabric.js', 'Canvas', 'Vite', 'npm'],
+    github: 'https://github.com/vikhyatsingh123/fabri-pix',
+    live: 'https://www.npmjs.com/package/fabripix',
+    stars: 10,
+    featured: true,
+    gradient: 'from-indigo-500 to-purple-600',
+  },
+  {
+    id: 2,
+    name: 'TrailSteps',
+    description:
+      'A Manifest V3 Chrome Extension live on the Web Store with 10+ active users. Captures user interactions across any website in real time, converting them into editable step-by-step guides with Lexical rich-text editing and PDF export.',
+    tags: ['React', 'TypeScript', 'Zustand', 'Lexical', 'Webpack', 'Chrome Extension'],
+    github: 'https://github.com/vikhyatsingh123/TrailSteps',
+    live: 'https://chromewebstore.google.com',
+    stars: 5,
+    featured: true,
+    gradient: 'from-cyan-500 to-blue-600',
+  },
+  {
+    id: 3,
+    name: 'Naruto-Shippuden',
+    description:
+      'Led this open-source Hacktoberfest community project to 163+ GitHub stars and 756+ forks by welcoming contributors from around the world. A tribute to Naruto anime characters built collaboratively.',
+    tags: ['HTML', 'CSS', 'Open Source', 'Hacktoberfest'],
+    github: 'https://github.com/vikhyatsingh123/Naruto-Shippuden',
+    live: null,
+    stars: 163,
+    featured: false,
+    gradient: 'from-orange-500 to-red-600',
+  },
+  {
+    id: 4,
+    name: 'SlugTerra',
+    description:
+      'Another Hacktoberfest open-source project that grew to 44 GitHub stars and 241 forks through community collaboration.',
+    tags: ['HTML', 'CSS', 'Open Source', 'Hacktoberfest'],
+    github: 'https://github.com/vikhyatsingh123/SlugTerra',
+    live: null,
+    stars: 44,
+    featured: false,
+    gradient: 'from-green-500 to-teal-600',
+  },
+];
+
+export const openSource = [
+  {
+    repo: 'vikhyatsingh123/fabri-pix',
+    description:
+      'Architected and published a lightweight (88.4 KB) image-editing npm package now at 3K+ weekly downloads, with an extensible annotation system exposed via a clean prop-driven API.',
+    pr: 'npm · 3K+ weekly downloads',
+    merged: true,
+    link: 'https://github.com/vikhyatsingh123/fabri-pix',
+  },
+  {
+    repo: 'vikhyatsingh123/TrailSteps',
+    description:
+      'Published a Manifest V3 Chrome Extension on the Web Store. Captures user interactions and converts them to editable step-by-step guides with Lexical rich-text editing and PDF export.',
+    pr: 'Chrome Web Store · 10+ users',
+    merged: true,
+    link: 'https://github.com/vikhyatsingh123/TrailSteps',
+  },
+  {
+    repo: 'vikhyatsingh123/Naruto-Shippuden',
+    description:
+      'Led this Hacktoberfest community project to 163+ stars and 756+ forks, welcoming contributors from around the world as project maintainer.',
+    pr: '★ 163 · 756 forks',
+    merged: true,
+    link: 'https://github.com/vikhyatsingh123/Naruto-Shippuden',
+  },
+  {
+    repo: 'vikhyatsingh123/SlugTerra',
+    description:
+      'Maintained Hacktoberfest 2021–2022 open-source project, growing the contributor community to 44 stars and 241 forks.',
+    pr: '★ 44 · 241 forks',
+    merged: true,
+    link: 'https://github.com/vikhyatsingh123/SlugTerra',
+  },
+];
+
+export const education = [
+  {
+    institution: 'National Institute of Technology, Patna',
+    degree: 'Bachelor of Technology',
+    stream: 'Electronics and Communication Engineering',
+    period: 'July 2019 – June 2023',
+    gpa: '8.32 / 10',
+    highlights: [
+      '2nd place out of 708 teams — Access Denied Hackathon 2021 (VIT)',
+      'Led Hacktoberfest open-source project to 140+ stars and 750+ forks',
+      'Global Rank 830 in Google Kickstart 2022 Round H',
+    ],
+  },
+];
+
+export const stats = [
+  { label: 'Years Experience', value: '3+', numericValue: 3, suffix: '+' },
+  { label: 'npm Downloads/wk', value: '3K+', numericValue: 3000, suffix: '' },
+  { label: 'GitHub Stars', value: '220+', numericValue: 220, suffix: '+' },
+  { label: 'AI Apps Secured', value: '520+', numericValue: 520, suffix: '+' },
+];
+
+export const githubActivity = {
+  years: ['2024', '2023', '2022'],
+  totalContributions: { '2024': 1200, '2023': 980, '2022': 860 },
+  longestStreak: 30,
+  currentStreak: 8,
+  codeContributions: [
+    { company: 'Concentric AI', period: '2026–Present', additions: 45000, deletions: 12000, commits: 280, prsReviewed: 95 },
+    { company: '314e Corporation', period: '2023–2026', additions: 180000, deletions: 64000, commits: 920, prsReviewed: 310 },
+  ],
+};
+
+export const openSourcePrograms = [
+  {
+    name: 'GirlScript Summer of Code',
+    shortName: 'GSSoC',
+    role: 'Contributor',
+    years: ['2022'],
+    description: 'Contributed to open-source projects as part of the largest open-source program in India, earning recognition for impactful pull requests.',
+    color: 'from-orange-400 to-red-500',
+    roleColor: 'text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-950/40',
+  },
+  {
+    name: 'Kharagpur Winter of Code',
+    shortName: 'KWoC',
+    role: 'Mentor',
+    years: ['2022'],
+    description: "Mentored students through their first open-source contributions at IIT Kharagpur's annual winter program.",
+    color: 'from-blue-400 to-indigo-500',
+    roleColor: 'text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-950/40',
+  },
+  {
+    name: 'Social Winter of Code',
+    shortName: 'SWoC',
+    role: 'Mentor & Supervisor',
+    years: ['2022', '2023'],
+    description: 'Guided contributors and supervised project tracks across multiple editions of this community-driven open-source program.',
+    color: 'from-purple-400 to-pink-500',
+    roleColor: 'text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-950/40',
+  },
+];
+
+export const competitiveProgramming = {
+  contests: [
+    {
+      name: 'Google Kickstart',
+      color: 'from-blue-500 to-cyan-500',
+      cert: 'kickstart.jpg',
+      results: [
+        { round: 'Round H 2022', rank: 830, participants: 9000, percentile: 91 },
+        { round: 'Round E 2022', rank: 1001, participants: 8500, percentile: 88 },
+      ],
+    },
+    {
+      name: 'Meta Hacker Cup',
+      color: 'from-blue-600 to-indigo-600',
+      cert: 'hackercup.jpg',
+      results: [
+        { round: 'Qualification Round 2022', rank: 2244, participants: 25000, percentile: 91 },
+        { round: 'Round 2 2021', rank: 2826, participants: 20000, percentile: 86 },
+      ],
+    },
+    {
+      name: 'Access Denied Hackathon',
+      color: 'from-purple-500 to-pink-500',
+      cert: 'hackathon.jpg',
+      results: [
+        { round: 'VIT 2021', rank: 2, participants: 708, percentile: 99 },
+      ],
+    },
+  ],
+  profiles: [
+    { platform: 'LeetCode', username: 'vikhyatsingh628', rating: 1756, solved: 300, badge: 'Knight', streak: 0, color: '#FFA116', bg: 'from-amber-400 to-orange-500' },
+    { platform: 'Codeforces', username: 'vikhyatsingh', rating: 1450, solved: 220, badge: 'Specialist', streak: 0, color: '#1DA1F2', bg: 'from-blue-500 to-cyan-500' },
+    { platform: 'CodeChef', username: 'vikhyatsingh', rating: 1875, solved: 180, badge: '4 Star', streak: 0, color: '#5B4638', bg: 'from-amber-700 to-amber-900' },
+  ],
+};
