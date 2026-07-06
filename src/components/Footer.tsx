@@ -1,6 +1,6 @@
-import { Heart } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
-import { personal } from '../data/portfolio';
+import { Heart } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
+import { personal } from "../data/portfolio";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -11,7 +11,8 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <a href="#hero" className="text-lg font-bold gradient-text">
-              {personal.name.split(' ')[0]}<span className="text-indigo-500">.</span>
+              {personal.name.split(" ")[0]}
+              <span className="text-indigo-500">.</span>
             </a>
             <p className="text-xs text-gray-400 dark:text-gray-600 mt-1">
               Frontend Developer · {personal.location}
@@ -20,9 +21,16 @@ export default function Footer() {
 
           <div className="flex items-center gap-4">
             {[
-              { icon: GitHubIcon, href: personal.links.github, label: 'GitHub' },
-              { icon: LinkedInIcon, href: personal.links.linkedin, label: 'LinkedIn' },
-              { icon: TwitterIcon, href: personal.links.twitter, label: 'Twitter' },
+              {
+                icon: GitHubIcon,
+                href: personal.links.github,
+                label: "GitHub",
+              },
+              {
+                icon: LinkedInIcon,
+                href: personal.links.linkedin,
+                label: "LinkedIn",
+              },
             ].map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
@@ -38,7 +46,8 @@ export default function Footer() {
           </div>
 
           <p className="text-xs text-gray-400 dark:text-gray-600 flex items-center gap-1">
-            Built with <Heart size={11} className="text-red-400 fill-red-400" /> using React &amp; Tailwind · © {year}
+            Built with <Heart size={11} className="text-red-400 fill-red-400" />{" "}
+            using React &amp; Tailwind · © {year}
           </p>
         </div>
       </div>
