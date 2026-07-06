@@ -1,17 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
-import { ArrowDown, Download, MapPin, Sparkles } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon, TwitterIcon } from './SocialIcons';
-import { personal, stats } from '../data/portfolio';
-import Avatar from './Avatar';
-import MagneticButton from './MagneticButton';
-import AnimatedCounter from './AnimatedCounter';
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useSpring,
+} from "framer-motion";
+import { ArrowDown, Download, MapPin, Sparkles } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "./SocialIcons";
+import { personal, stats } from "../data/portfolio";
+import Avatar from "./Avatar";
+import MagneticButton from "./MagneticButton";
+import AnimatedCounter from "./AnimatedCounter";
 
 const roles = [
-  'Frontend Developer',
-  'React Architect',
-  'Design Systems Lead',
-  'Performance Engineer',
+  "Frontend Developer",
+  "React Architect",
+  "Design Systems Lead",
+  "Performance Engineer",
 ];
 
 const particles = Array.from({ length: 20 }, (_, i) => ({
@@ -30,7 +36,7 @@ function fadeUp(i: number) {
     show: {
       opacity: 1,
       y: 0,
-      transition: { delay: i * 0.1, duration: 0.6, ease: 'easeOut' as const },
+      transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" as const },
     },
   };
 }
@@ -38,27 +44,30 @@ function fadeUp(i: number) {
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const [firstName, lastName] = personal.name.split(' ');
+  const [firstName, lastName] = personal.name.split(" ");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start start', 'end start'],
+    offset: ["start start", "end start"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 20,
+  });
 
-  const contentY = useTransform(smoothProgress, [0, 1], ['0%', '-30%']);
+  const contentY = useTransform(smoothProgress, [0, 1], ["0%", "-30%"]);
   const contentOpacity = useTransform(smoothProgress, [0, 0.55], [1, 0]);
-  const avatarY = useTransform(smoothProgress, [0, 1], ['0%', '-15%']);
+  const avatarY = useTransform(smoothProgress, [0, 1], ["0%", "-15%"]);
   const avatarScale = useTransform(smoothProgress, [0, 0.6], [1, 0.88]);
-  const blob1Y = useTransform(smoothProgress, [0, 1], ['0%', '40%']);
-  const blob2Y = useTransform(smoothProgress, [0, 1], ['0%', '-40%']);
-  const blob3Y = useTransform(smoothProgress, [0, 1], ['0%', '20%']);
+  const blob1Y = useTransform(smoothProgress, [0, 1], ["0%", "40%"]);
+  const blob2Y = useTransform(smoothProgress, [0, 1], ["0%", "-40%"]);
+  const blob3Y = useTransform(smoothProgress, [0, 1], ["0%", "20%"]);
   const indicatorOpacity = useTransform(smoothProgress, [0, 0.15], [1, 0]);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setRoleIndex(i => (i + 1) % roles.length);
+      setRoleIndex((i) => (i + 1) % roles.length);
     }, 2500);
     return () => clearInterval(timer);
   }, []);
@@ -74,19 +83,19 @@ export default function Hero() {
         <motion.div
           style={{ y: blob1Y }}
           animate={{ scale: [1, 1.15, 1], rotate: [0, 15, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -top-40 -left-32 w-150 h-150 rounded-full bg-linear-to-br from-indigo-400/25 to-purple-600/25 blur-3xl"
         />
         <motion.div
           style={{ y: blob2Y }}
           animate={{ scale: [1.1, 1, 1.1], rotate: [0, -12, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -bottom-40 -right-32 w-125 h-125 rounded-full bg-linear-to-br from-cyan-400/25 to-indigo-500/25 blur-3xl"
         />
         <motion.div
           style={{ y: blob3Y }}
           animate={{ scale: [1, 1.2, 1], x: [0, 30, 0] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 rounded-full bg-linear-to-br from-purple-400/15 to-pink-400/15 blur-3xl"
         />
       </div>
@@ -95,19 +104,27 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(99,102,241,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.04)_1px,transparent_1px)] bg-size-[64px_64px] dark:bg-[linear-gradient(rgba(99,102,241,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.07)_1px,transparent_1px)]" />
 
       {/* Floating particles */}
-      {particles.map(p => (
+      {particles.map((p) => (
         <motion.div
           key={p.id}
           className="absolute rounded-full bg-indigo-400/50 dark:bg-indigo-400/40 pointer-events-none"
           style={{ top: p.top, left: p.left, width: p.size, height: p.size }}
-          animate={{ y: [0, -22, 0], x: [0, p.xRange, 0], opacity: [0.3, 0.8, 0.3] }}
-          transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
+          animate={{
+            y: [0, -22, 0],
+            x: [0, p.xRange, 0],
+            opacity: [0.3, 0.8, 0.3],
+          }}
+          transition={{
+            duration: p.duration,
+            delay: p.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
         />
       ))}
 
       <div className="max-container w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
           {/* Left: text */}
           <motion.div
             style={{ y: contentY, opacity: contentOpacity }}
@@ -131,25 +148,32 @@ export default function Hero() {
             {/* Name — letter by letter for first name, whole word for last */}
             <h1 className="text-5xl sm:text-7xl font-black tracking-tight text-gray-900 dark:text-white mb-4 leading-none">
               <span className="inline-block">
-                {firstName.split('').map((char, ci) => (
+                {firstName.split("").map((char, ci) => (
                   <motion.span
                     key={ci}
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 + ci * 0.055, duration: 0.45, ease: 'easeOut' }}
-                    style={{ display: 'inline-block' }}
+                    transition={{
+                      delay: 0.2 + ci * 0.055,
+                      duration: 0.45,
+                      ease: "easeOut",
+                    }}
+                    style={{ display: "inline-block" }}
                   >
                     {char}
                   </motion.span>
                 ))}
-              </span>
-              {' '}
+              </span>{" "}
               <span className="gradient-text inline-block">
                 <motion.span
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 + firstName.length * 0.055 + 0.05, duration: 0.5, ease: 'easeOut' }}
-                  style={{ display: 'inline-block' }}
+                  transition={{
+                    delay: 0.2 + firstName.length * 0.055 + 0.05,
+                    duration: 0.5,
+                    ease: "easeOut",
+                  }}
+                  style={{ display: "inline-block" }}
                 >
                   {lastName}
                 </motion.span>
@@ -171,7 +195,7 @@ export default function Hero() {
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -14 }}
-                    transition={{ duration: 0.35, ease: 'easeInOut' }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
                     className="text-sm sm:text-base font-semibold text-indigo-500 dark:text-indigo-400 tracking-widest uppercase whitespace-nowrap"
                   >
                     {roles[roleIndex]}
@@ -215,13 +239,21 @@ export default function Hero() {
               >
                 <span className="relative z-10 flex items-center gap-2">
                   View My Work
-                  <ArrowDown size={16} className="group-hover:translate-y-0.5 transition-transform" />
+                  <ArrowDown
+                    size={16}
+                    className="group-hover:translate-y-0.5 transition-transform"
+                  />
                 </span>
                 {/* Shine sweep */}
                 <motion.span
                   className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/20 to-transparent skew-x-12"
-                  animate={{ x: ['−100%', '200%'] }}
-                  transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 3, ease: 'easeInOut' }}
+                  animate={{ x: ["−100%", "200%"] }}
+                  transition={{
+                    duration: 1.6,
+                    repeat: Infinity,
+                    repeatDelay: 3,
+                    ease: "easeInOut",
+                  }}
                 />
               </MagneticButton>
               <MagneticButton
@@ -230,7 +262,10 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 px-8 py-3.5 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all duration-200 hover:-translate-y-0.5"
               >
-                <Download size={16} className="group-hover:-translate-y-0.5 transition-transform" />
+                <Download
+                  size={16}
+                  className="group-hover:-translate-y-0.5 transition-transform"
+                />
                 Resume
               </MagneticButton>
             </motion.div>
@@ -243,9 +278,16 @@ export default function Hero() {
               className="flex items-center justify-center lg:justify-start gap-4 mb-16"
             >
               {[
-                { icon: GitHubIcon, href: personal.links.github, label: 'GitHub' },
-                { icon: LinkedInIcon, href: personal.links.linkedin, label: 'LinkedIn' },
-                { icon: TwitterIcon, href: personal.links.twitter, label: 'Twitter' },
+                {
+                  icon: GitHubIcon,
+                  href: personal.links.github,
+                  label: "GitHub",
+                },
+                {
+                  icon: LinkedInIcon,
+                  href: personal.links.linkedin,
+                  label: "LinkedIn",
+                },
               ].map(({ icon: Icon, href, label }) => (
                 <motion.a
                   key={label}
@@ -273,7 +315,7 @@ export default function Hero() {
                 <motion.div
                   key={stat.label}
                   whileHover={{ y: -3, scale: 1.03 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   className="p-4 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-indigo-200 dark:hover:border-indigo-800 hover:shadow-lg hover:shadow-indigo-500/10 transition-shadow duration-300 cursor-default"
                 >
                   <div className="text-2xl font-black gradient-text">
@@ -287,7 +329,9 @@ export default function Hero() {
                       }
                     />
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{stat.label}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    {stat.label}
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
@@ -298,44 +342,72 @@ export default function Hero() {
             style={{ y: avatarY, scale: avatarScale }}
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3, duration: 0.8, ease: 'easeOut' }}
+            transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
             className="hidden lg:flex flex-col items-center justify-center relative py-16"
           >
-            <div className="absolute w-72 h-72 rounded-full border border-indigo-200/30 dark:border-indigo-700/20 animate-spin" style={{ animationDuration: '20s' }} />
-            <div className="absolute w-96 h-96 rounded-full border border-purple-200/20 dark:border-purple-700/15 animate-spin" style={{ animationDuration: '30s', animationDirection: 'reverse' }} />
+            <div
+              className="absolute w-72 h-72 rounded-full border border-indigo-200/30 dark:border-indigo-700/20 animate-spin"
+              style={{ animationDuration: "20s" }}
+            />
+            <div
+              className="absolute w-96 h-96 rounded-full border border-purple-200/20 dark:border-purple-700/15 animate-spin"
+              style={{
+                animationDuration: "30s",
+                animationDirection: "reverse",
+              }}
+            />
             {/* Subtle glow behind avatar */}
             <div className="absolute w-64 h-64 rounded-full bg-indigo-500/10 blur-3xl" />
 
             <motion.div
               animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+              transition={{
+                duration: 3.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="absolute top-6 right-10 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-indigo-500/10 text-xs font-semibold text-indigo-600 dark:text-indigo-400"
             >
               React 19
             </motion.div>
             <motion.div
               animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1,
+              }}
               className="absolute bottom-10 left-4 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-purple-500/10 text-xs font-semibold text-purple-600 dark:text-purple-400"
             >
               TypeScript
             </motion.div>
             <motion.div
               animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.5,
+              }}
               className="absolute top-1/3 left-0 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-cyan-500/10 text-xs font-semibold text-cyan-600 dark:text-cyan-400"
             >
               Next.js
             </motion.div>
             <motion.div
               animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+              transition={{
+                duration: 3.8,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1.5,
+              }}
               className="absolute bottom-1/3 right-2 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-green-500/10 text-xs font-semibold text-green-600 dark:text-green-400"
             >
               Framer
             </motion.div>
 
-            <Avatar size={220} />
+            <Avatar size={320} src="./profile-photo.png" />
           </motion.div>
         </div>
       </div>
@@ -347,7 +419,7 @@ export default function Hero() {
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           className="w-6 h-10 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-start justify-center pt-2"
         >
           <motion.div
