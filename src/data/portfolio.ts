@@ -25,9 +25,10 @@ export const experiences = [
     description:
       "Architecting and developing a GenAI Data Security platform enabling enterprise governance and compliance across 520+ AI applications including ChatGPT, Claude, Gemini, Perplexity, and Copilot.",
     highlights: [
-      "Developed a Plasmo + React + TypeScript Chrome extension that intercepts prompts, file uploads, and drag-and-drop interactions — enforcing DLP policies before sensitive data leaves the browser",
+      "Architected and developed GenAI Data Security platform, enabling enterprise governance and compliance across 520+ AI applications including ChatGPT, Claude, Gemini, Perplexity, and Copilot.",
+      "Developed a Plasmo + React + TypeScript Chrome extension that intercepts prompts, file uploads, and drag-and-drop interactions, enforcing DLP policies before sensitive data leaves the browser",
       "Designed policy-driven enforcement workflows with Allow, Warn, Block, and Redact actions, integrating content evaluation APIs to detect PII, PHI, secrets, and sensitive enterprise data",
-      "Built investigation and audit dashboards covering 520+ AI apps, 7k+ policy violations, and 20k+ AI conversations — with semantic search, conversation drilldowns, and exportable compliance reports",
+      "Built investigation and audit dashboards covering 520+ AI apps, 7k+ policy violations, and 20k+ AI conversations with semantic search, conversation drilldowns, and exportable compliance reports",
       "Drove frontend code quality by establishing reusable component architecture and optimizing rendering performance for data-intensive dashboard modules",
     ],
     tech: [
@@ -50,10 +51,15 @@ export const experiences = [
     description:
       "Built complex frontend systems — an in-browser video editor, enterprise-grade component library, and a company-wide Launchpad platform — with a strong focus on performance, testing, and developer tooling.",
     highlights: [
-      "Architected an in-browser video editor from scratch using Fabric.js with interactive annotations, frame navigation, video/transcript trimming, and undo/redo — no external editing libraries",
-      "Optimized large-scale data rendering via AG Grid virtualization (10K+ records) and OPFS-backed storage, offloading processing to Web Workers — improving UI responsiveness by 30%",
-      "Led end-to-end development of Launchpad, now used company-wide for client onboarding, billing, and provisioning — featuring real-time SSE updates",
-      "Achieved 85%+ test coverage using Vitest and Playwright; created custom ESLint rules that standardized code quality across all frontend teams",
+      "Developed an in-browser video editor with Fabric.js, supporting interactive/non-interactive annotations, frame navigation, video/transcript trimming, and undo/redo—built entirely without external editing libraries",
+      "Built responsive, pixel-perfect UI components with Tailwind CSS and Ant Design, and implemented advanced data fetching and state management using TanStack React Query",
+      "Architected reusable and HOC-based components to streamline feature expansion and reduce duplicate code by 40%",
+      "Integrated AG Grid with virtualization to handle 10K+ records efficiently; used OPFS to store large annotations JSON and optimized rendering to reduce memory usage and improve UI performance",
+      "Offloaded heavy processing from the main thread using Web Workers, improving UI responsiveness by 30%",
+      "Achieved 85%+ unit test coverage using Vitest and implemented end-to-end testing with Playwright",
+      "Led end-to-end development and deployment of Launchpad, now actively used by all internal teams for client on-boarding, billing, and provisioning—cutting manual effort by 60%",
+      "Implemented real-time provisioning updates via SSE, improving visibility for DevOps, backend, and sales teams and reducing coordination delays by 20%",
+      "Created custom ESLint rules, standardizing code quality and reducing review time across all frontend teams",
     ],
     tech: [
       "React",
@@ -62,11 +68,13 @@ export const experiences = [
       "AG Grid",
       "Tailwind CSS",
       "Zustand",
+      "Lodash",
+      "Redux",
       "Playwright",
       "Vite",
       "Webpack",
     ],
-    logo: "3",
+    logo: "314e",
     color: "from-blue-500 to-cyan-600",
   },
 ];
@@ -227,25 +235,31 @@ export const stats = [
 ];
 
 export const githubActivity = {
-  years: ["2024", "2023", "2022"],
-  totalContributions: { "2024": 1200, "2023": 980, "2022": 860 },
-  longestStreak: 30,
+  years: ["2026", "2025", "2024", "2023", "2022"],
+  totalContributions: {
+    "2026": 286,
+    "2025": 1279,
+    "2024": 1420,
+    "2023": 981,
+    "2022": 560,
+  },
+  longestStreak: 21,
   currentStreak: 8,
   codeContributions: [
     {
       company: "Concentric AI",
       period: "2026–Present",
-      additions: 45000,
-      deletions: 12000,
+      additions: 45212,
+      deletions: 12491,
       commits: 280,
       prsReviewed: 95,
     },
     {
       company: "314e Corporation",
       period: "2023–2026",
-      additions: 180000,
-      deletions: 64000,
-      commits: 920,
+      additions: 231596,
+      deletions: 72782,
+      commits: 1276,
       prsReviewed: 310,
     },
   ],
