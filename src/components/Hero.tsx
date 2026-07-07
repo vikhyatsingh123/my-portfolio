@@ -76,7 +76,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-20 lg:pt-0"
     >
       {/* Background blobs */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -135,7 +135,7 @@ export default function Hero() {
               variants={fadeUp(0)}
               initial="hidden"
               animate="show"
-              className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-sm font-medium"
+              className="inline-flex items-center gap-2 px-4 py-2 mb-3 lg:mb-8 rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 text-sm font-medium"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -179,6 +179,79 @@ export default function Hero() {
                 </motion.span>
               </span>
             </h1>
+
+            {/* Avatar for mobile view only */}
+            <motion.div
+              style={{ y: avatarY, scale: avatarScale }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" }}
+              className="lg:hidden flex justify-center my-6 relative"
+            >
+              <div
+                className="absolute w-40 h-40 rounded-full border border-indigo-200/30 dark:border-indigo-700/20 animate-spin"
+                style={{ animationDuration: "20s" }}
+              />
+              <div
+                className="absolute w-52 h-40 rounded-full border border-purple-200/20 dark:border-purple-700/15 animate-spin"
+                style={{
+                  animationDuration: "30s",
+                  animationDirection: "reverse",
+                }}
+              />
+              {/* Subtle glow behind avatar */}
+              <div className="absolute w-36 h-36 rounded-full bg-indigo-500/10 blur-3xl" />
+
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{
+                  duration: 3.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute top-6 right-10 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-indigo-500/10 text-xs font-semibold text-indigo-600 dark:text-indigo-400"
+              >
+                React 19
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, 8, 0] }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1,
+                }}
+                className="absolute bottom-8 left-4 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-purple-500/10 text-xs font-semibold text-purple-600 dark:text-purple-400"
+              >
+                TypeScript
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.5,
+                }}
+                className="absolute top-1/4 left-0 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-cyan-500/10 text-xs font-semibold text-cyan-600 dark:text-cyan-400"
+              >
+                Next.js
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{
+                  duration: 3.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.5,
+                }}
+                className="absolute bottom-1/4 right-2 px-3 py-1.5 rounded-lg bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-lg shadow-green-500/10 text-xs font-semibold text-green-600 dark:text-green-400"
+              >
+                Framer
+              </motion.div>
+
+              <Avatar size={150} src="./profile-photo.png" />
+            </motion.div>
 
             {/* Morphing title */}
             <motion.div
