@@ -102,7 +102,7 @@ ${education
 ${stats.map((s) => `${s.label}: ${s.value}`).join(" | ")}`;
 }
 
-// ─── Gemini streaming call ─────────────────────────────────────────────────────
+// ─── Gemini streaming call (proxied through /api/chat so that api key is not get exposed)────────────────────────────
 
 async function streamGemini(
   history: Message[],
@@ -110,45 +110,20 @@ async function streamGemini(
   onDone: () => void,
   onError: (msg: string) => void
 ) {
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-
-  if (!apiKey) {
-    onError(
-      "Chat is not configured — add VITE_GEMINI_API_KEY to your .env.local file."
-    );
-    onDone();
-    return;
-  }
-
-  // Gemini requires strict user/model alternation — merge if needed
   const contents = history.map((m) => ({
     role: m.role === "user" ? "user" : "model",
     parts: [{ text: m.content }],
   }));
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: buildSystemPrompt() }] },
-          contents,
-          generationConfig: { maxOutputTokens: 450, temperature: 0.7 },
-          safetySettings: [
-            {
-              category: "HARM_CATEGORY_HARASSMENT",
-              threshold: "BLOCK_ONLY_HIGH",
-            },
-            {
-              category: "HARM_CATEGORY_HATE_SPEECH",
-              threshold: "BLOCK_ONLY_HIGH",
-            },
-          ],
-        }),
-      }
-    );
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents,
+        systemPrompt: buildSystemPrompt(),
+      }),
+    });
 
     if (!res.ok) {
       const body = await res.text().catch(() => "");
