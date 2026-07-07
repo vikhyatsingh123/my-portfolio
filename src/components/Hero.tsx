@@ -164,7 +164,7 @@ export default function Hero() {
                   </motion.span>
                 ))}
               </span>{" "}
-              <span className="gradient-text inline-block">
+              <span className="gradient-text inline-block h-20">
                 <motion.span
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}

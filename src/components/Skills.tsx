@@ -2,105 +2,21 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { skills } from "../data/portfolio";
 
-interface TechIconData {
-  bg: string;
-  label: string;
-  textColor?: string;
-  svg?: React.ReactNode;
-}
-
-const techIconMap: Record<string, TechIconData> = {
-  "React / Redux": {
-    bg: "#61DAFB",
-    label: "",
-    svg: (
-      <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6">
-        <ellipse
-          cx="20"
-          cy="20"
-          rx="18"
-          ry="7"
-          stroke="white"
-          strokeWidth="2"
-          fill="none"
-        />
-        <ellipse
-          cx="20"
-          cy="20"
-          rx="18"
-          ry="7"
-          stroke="white"
-          strokeWidth="2"
-          fill="none"
-          transform="rotate(60 20 20)"
-        />
-        <ellipse
-          cx="20"
-          cy="20"
-          rx="18"
-          ry="7"
-          stroke="white"
-          strokeWidth="2"
-          fill="none"
-          transform="rotate(120 20 20)"
-        />
-        <circle cx="20" cy="20" r="3" fill="white" />
-      </svg>
-    ),
-  },
-  TypeScript: { bg: "#3178C6", label: "TS", textColor: "white" },
-  "CSS / Tailwind CSS": { bg: "#06B6D4", label: "TW", textColor: "white" },
-  "Zustand / React Query": { bg: "#764ABC", label: "ZS", textColor: "white" },
-  "Testing (Vitest / Playwright)": {
-    bg: "#4CAF50",
-    label: "✓",
-    textColor: "white",
-  },
-  "Fabric.js / Canvas": { bg: "#E8622A", label: "Fb", textColor: "white" },
-};
-
 const toolColorMap: Record<string, string> = {
-  Vite: "#646CFF",
-  Webpack: "#8DD6F9",
-  BiomeJS: "#60A5FA",
+  Vercel: "#646CFF",
+  "CI / CD": "#8DD6F9",
+  Cursor: "#60A5FA",
   ESLint: "#4B32C3",
   Prettier: "#F7B93E",
   Git: "#F05032",
   "GitHub Actions": "#2088FF",
   SonarQube: "#CB2832",
-  Plasmo: "#4F46E5",
-  "AG Grid": "#1F8EE8",
-  "Ant Design": "#0958D9",
-  Lodash: "#3492FF",
-  "React Router": "#F44250",
+  Plasmo: "#F24E1E",
+  Claude: "#1F8EE8",
+  "Agentic AI": "#FF6B6B",
   Figma: "#F24E1E",
   "Chrome DevTools": "#4285F4",
 };
-
-function TechIcon({ name }: { name: string }) {
-  const data = techIconMap[name];
-  if (!data) return null;
-  return (
-    <div
-      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-md"
-      style={{ backgroundColor: data.bg }}
-    >
-      {data.svg ? (
-        data.svg
-      ) : (
-        <span
-          className="font-black"
-          style={{
-            color: data.textColor ?? "white",
-            fontSize: data.label.length > 2 ? "9px" : "11px",
-          }}
-        >
-          {data.label}
-        </span>
-      )}
-    </div>
-  );
-}
 
 function SkillBar({
   value,
@@ -133,10 +49,12 @@ function SkillCard({
   name,
   level,
   index,
+  url,
 }: {
   name: string;
   level: number;
   index: number;
+  url: string;
 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
@@ -145,17 +63,18 @@ function SkillCard({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -40 }}
       animate={inView ? { opacity: 1, x: 0 } : {}}
       transition={{ delay, duration: 0.5 }}
       whileHover={{
-        y: -3,
+        y: -20,
+        transition: { delay: 0 },
         boxShadow: "0 12px 32px -8px rgba(99,102,241,0.18)",
       }}
       className="p-5 rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-indigo-200 dark:hover:border-indigo-800/60 transition-colors duration-300 cursor-default"
     >
       <div className="flex items-center gap-4 mb-3">
-        <TechIcon name={name} />
+        <img src={url} alt={name} className="w-10 text-xs h-10 rounded-xl" />
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-0.5">
             <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
@@ -220,6 +139,7 @@ export default function Skills() {
               key={skill.name}
               name={skill.name}
               level={skill.level}
+              url={skill.url}
               index={i}
             />
           ))}
@@ -236,13 +156,13 @@ export default function Skills() {
               Tools &amp; Ecosystem
             </h3>
             <div className="flex flex-wrap gap-2">
-              {skills.tools.map((tool, i) => (
+              {skills.tools.map((tool) => (
                 <motion.span
                   key={tool}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={inView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ delay: 0.3 + i * 0.04, duration: 0.3 }}
-                  whileHover={{ scale: 1.08, y: -2 }}
+                  transition={{ duration: 0.3 }}
+                  whileHover={{ scale: 1.58, y: -2 }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-default"
                 >
                   <span

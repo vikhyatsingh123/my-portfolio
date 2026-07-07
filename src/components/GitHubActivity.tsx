@@ -92,9 +92,9 @@ function generateContributions(year: string): number[][] {
 
 function cellColor(val: number): string {
   if (val === 0) return "bg-gray-100 dark:bg-gray-800";
-  if (val <= 2) return "bg-green-200 dark:bg-green-900";
-  if (val <= 4) return "bg-green-300 dark:bg-green-700";
-  if (val <= 6) return "bg-green-500 dark:bg-green-500";
+  if (val <= 2) return "bg-green-300 dark:bg-green-900";
+  if (val <= 4) return "bg-green-500 dark:bg-green-700";
+  if (val <= 6) return "bg-green-700 dark:bg-green-500";
   return "bg-green-700 dark:bg-green-400";
 }
 

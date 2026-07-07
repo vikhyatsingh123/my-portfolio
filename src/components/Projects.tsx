@@ -1,22 +1,42 @@
-import { useRef, useState } from 'react';
-import { motion, useInView, AnimatePresence, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
-import { ExternalLink, Star, ArrowUpRight } from 'lucide-react';
-import { GitHubIcon } from './SocialIcons';
-import { projects } from '../data/portfolio';
+import { useRef, useState } from "react";
+import {
+  motion,
+  useInView,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useMotionTemplate,
+} from "framer-motion";
+import { ExternalLink, Star, ArrowUpRight } from "lucide-react";
+import { GitHubIcon } from "./SocialIcons";
+import { projects } from "../data/portfolio";
 
-type Filter = 'all' | 'featured';
+type Filter = "all" | "featured";
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+function ProjectCard({
+  project,
+  index,
+}: {
+  project: (typeof projects)[0];
+  index: number;
+}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrapperRef, { once: true, margin: '-60px' });
+  const inView = useInView(wrapperRef, { once: true, margin: "-60px" });
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const shimmerX = useMotionValue(50);
   const shimmerY = useMotionValue(50);
 
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), { stiffness: 280, damping: 25 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), { stiffness: 280, damping: 25 });
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
+    stiffness: 280,
+    damping: 25,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), {
+    stiffness: 280,
+    damping: 25,
+  });
 
   const shimmerBg = useMotionTemplate`radial-gradient(220px circle at ${shimmerX}% ${shimmerY}%, rgba(255,255,255,0.07), transparent 70%)`;
 
@@ -37,14 +57,14 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
   };
 
   return (
-    <div ref={wrapperRef} style={{ perspective: '1000px' }}>
+    <div ref={wrapperRef} style={{ perspective: "1000px" }}>
       <motion.div
         layout
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.5, delay: index * 0.08 }}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onMouseEnter={() => setHovered(true)}
@@ -57,12 +77,16 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         />
 
         {/* Gradient header */}
-        <div className={`relative h-40 bg-linear-to-br ${project.gradient} overflow-hidden shrink-0`}>
+        <div
+          className={`relative h-40 bg-linear-to-br ${project.gradient} overflow-hidden shrink-0`}
+        >
           <div className="absolute inset-0 bg-black/10" />
           {/* Abstract pattern */}
-          <div className="absolute inset-0 opacity-20"
+          <div
+            className="absolute inset-0 opacity-20"
             style={{
-              backgroundImage: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%)'
+              backgroundImage:
+                "radial-gradient(circle at 20% 80%, rgba(255,255,255,0.3) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%)",
             }}
           />
 
@@ -93,7 +117,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={e => e.stopPropagation()}
+                  onClick={(e) => e.stopPropagation()}
                   className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 backdrop-blur-sm text-gray-900 text-xs font-bold hover:bg-white transition-colors shadow-lg"
                 >
                   <GitHubIcon size={13} />
@@ -104,7 +128,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={e => e.stopPropagation()}
+                    onClick={(e) => e.stopPropagation()}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 backdrop-blur-sm text-gray-900 text-xs font-bold hover:bg-white transition-colors shadow-lg"
                   >
                     <ArrowUpRight size={13} />
@@ -122,7 +146,17 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
             <h3 className="font-bold text-gray-900 dark:text-white text-lg leading-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-200">
               {project.name}
             </h3>
-            <ExternalLink size={14} className="shrink-0 mt-1 text-gray-300 dark:text-gray-600 group-hover:text-indigo-400 transition-colors duration-200" />
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ExternalLink
+                size={14}
+                className="shrink-0 mt-1 text-gray-300 dark:text-gray-600 group-hover:text-indigo-400 transition-colors duration-200"
+              />
+            </a>
           </div>
 
           <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed flex-1 mb-4">
@@ -130,7 +164,7 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           </p>
 
           <div className="flex flex-wrap gap-1.5">
-            {project.tags.map(tag => (
+            {project.tags.map((tag) => (
               <span
                 key={tag}
                 className="px-2 py-0.5 text-xs font-medium rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400"
@@ -147,13 +181,17 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
 
 export default function Projects() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
-  const [filter, setFilter] = useState<Filter>('all');
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [filter, setFilter] = useState<Filter>("all");
 
-  const filtered = filter === 'featured' ? projects.filter(p => p.featured) : projects;
+  const filtered =
+    filter === "featured" ? projects.filter((p) => p.featured) : projects;
 
   return (
-    <section id="projects" className="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <section
+      id="projects"
+      className="section-padding bg-gray-50 dark:bg-gray-900/50"
+    >
       <div className="max-container mx-auto">
         <motion.div
           ref={ref}
@@ -162,24 +200,27 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <span className="text-sm font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest">Work</span>
+          <span className="text-sm font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest">
+            Work
+          </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
             Things I've <span className="gradient-text">built</span>
           </h2>
           <p className="mt-4 text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-            A mix of open-source tools, side projects, and experiments. Hover cards to explore.
+            A mix of open-source tools, side projects, and experiments. Hover
+            cards to explore.
           </p>
 
           {/* Filter tabs */}
           <div className="mt-8 inline-flex items-center gap-1 p-1 rounded-xl bg-gray-100 dark:bg-gray-800">
-            {(['all', 'featured'] as Filter[]).map(f => (
+            {(["all", "featured"] as Filter[]).map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
                 className={`relative px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                   filter === f
-                    ? 'text-gray-900 dark:text-white'
-                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
+                    ? "text-gray-900 dark:text-white"
+                    : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                 }`}
               >
                 {filter === f && (
@@ -188,7 +229,9 @@ export default function Projects() {
                     className="absolute inset-0 rounded-lg bg-white dark:bg-gray-700 shadow-sm"
                   />
                 )}
-                <span className="relative z-10">{f === 'all' ? 'All Projects' : 'Featured'}</span>
+                <span className="relative z-10">
+                  {f === "all" ? "All Projects" : "Featured"}
+                </span>
               </button>
             ))}
           </div>
