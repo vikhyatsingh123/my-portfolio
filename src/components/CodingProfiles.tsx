@@ -1,15 +1,25 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { Award, X, ZoomIn } from 'lucide-react';
-import { competitiveProgramming } from '../data/portfolio';
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { Award, X, ZoomIn } from "lucide-react";
+import { competitiveProgramming } from "../data/portfolio";
 
 // ─── Certificate Modal ────────────────────────────────────────────────────────
 
-function CertModal({ name, cert, onClose }: { name: string; cert: string; onClose: () => void }) {
+function CertModal({
+  name,
+  cert,
+  onClose,
+}: {
+  name: string;
+  cert: string;
+  onClose: () => void;
+}) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
   return (
@@ -25,15 +35,17 @@ function CertModal({ name, cert, onClose }: { name: string; cert: string; onClos
           initial={{ scale: 0.88, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.88, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-          onClick={e => e.stopPropagation()}
+          transition={{ type: "spring", stiffness: 280, damping: 24 }}
+          onClick={(e) => e.stopPropagation()}
           className="relative w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl bg-gray-900 border border-white/10"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3 border-b border-white/10">
             <div className="flex items-center gap-2">
               <Award size={16} className="text-indigo-400" />
-              <span className="text-sm font-semibold text-white">{name} — Certificate</span>
+              <span className="text-sm font-semibold text-white">
+                {name} — Certificate
+              </span>
             </div>
             <button
               onClick={onClose}
@@ -50,20 +62,26 @@ function CertModal({ name, cert, onClose }: { name: string; cert: string; onClos
               src={`/certs/${cert}`}
               alt={`${name} Certificate`}
               className="w-full object-contain max-h-[70vh]"
-              onError={e => {
-                (e.currentTarget as HTMLImageElement).style.display = 'none';
-                (e.currentTarget.nextElementSibling as HTMLElement)!.style.display = 'flex';
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.display = "none";
+                (e.currentTarget
+                  .nextElementSibling as HTMLElement)!.style.display = "flex";
               }}
             />
             {/* Fallback when image is missing */}
             <div
               className="hidden w-full h-64 items-center justify-center text-center p-8"
-              style={{ display: 'none' }}
+              style={{ display: "none" }}
             >
               <div>
                 <Award size={40} className="text-gray-600 mx-auto mb-3" />
-                <p className="text-gray-400 text-sm mb-1">Certificate image not found.</p>
-                <p className="text-gray-600 text-xs font-mono">Place it at: <span className="text-indigo-400">public/certs/{cert}</span></p>
+                <p className="text-gray-400 text-sm mb-1">
+                  Certificate image not found.
+                </p>
+                <p className="text-gray-600 text-xs font-mono">
+                  Place it at:{" "}
+                  <span className="text-indigo-400">public/certs/{cert}</span>
+                </p>
               </div>
             </div>
           </div>
@@ -89,12 +107,12 @@ function ContestCard({
   index,
   onViewCert,
 }: {
-  contest: typeof competitiveProgramming.contests[0];
+  contest: (typeof competitiveProgramming.contests)[0];
   index: number;
   onViewCert: (name: string, cert: string) => void;
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
     <motion.div
@@ -106,14 +124,25 @@ function ContestCard({
     >
       <div className={`h-2 bg-linear-to-r ${contest.color}`} />
       <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-4">{contest.name}</h3>
+        <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-4">
+          {contest.name}
+        </h3>
         <div className="space-y-3 flex-1">
-          {contest.results.map(result => (
-            <div key={result.round} className="flex items-center justify-between py-2 border-b border-gray-50 dark:border-gray-800 last:border-0">
+          {contest.results.map((result) => (
+            <div
+              key={result.round}
+              className="flex items-center justify-between py-2 border-b border-gray-50 dark:border-gray-800 last:border-0"
+            >
               <div>
-                <div className="text-sm font-medium text-gray-800 dark:text-gray-200">{result.round}</div>
+                <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
+                  {result.round}
+                </div>
                 <div className="text-xs text-gray-400 dark:text-gray-500">
-                  Rank {result.rank.toLocaleString()} of {result.participants.toLocaleString()}
+                  Rank {result.rank.toLocaleString()} of{" "}
+                  {result.participants.toLocaleString()}{" "}
+                  {result.rank === 2 || result.rank === 13
+                    ? "teams"
+                    : "participants"}
                 </div>
               </div>
               <PercentileBadge percentile={result.percentile} />
@@ -126,7 +155,10 @@ function ContestCard({
             onClick={() => onViewCert(contest.name, contest.cert!)}
             className="mt-5 w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all group"
           >
-            <Award size={13} className="group-hover:scale-110 transition-transform" />
+            <Award
+              size={13}
+              className="group-hover:scale-110 transition-transform"
+            />
             View Certificate
             <ZoomIn size={12} className="opacity-50" />
           </button>
@@ -148,9 +180,15 @@ function RatingBar({ rating, max = 3000 }: { rating: number; max?: number }) {
   );
 }
 
-function ProfileCard({ profile, index }: { profile: typeof competitiveProgramming.profiles[0]; index: number }) {
+function ProfileCard({
+  profile,
+  index,
+}: {
+  profile: (typeof competitiveProgramming.profiles)[0];
+  index: number;
+}) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
     <motion.div
@@ -163,14 +201,24 @@ function ProfileCard({ profile, index }: { profile: typeof competitiveProgrammin
       <div className={`h-2 bg-linear-to-r ${profile.bg}`} />
       <div className="p-5">
         <div className="flex items-center justify-between mb-3">
-          <span className="font-bold text-gray-900 dark:text-white">{profile.platform}</span>
-          <span className="text-xs text-gray-400 dark:text-gray-500">@{profile.username}</span>
+          <span className="font-bold text-gray-900 dark:text-white">
+            {profile.platform}
+          </span>
+          <span className="text-xs text-gray-400 dark:text-gray-500">
+            @{profile.username}
+          </span>
         </div>
-        <div className="text-3xl font-black text-gray-900 dark:text-white mb-0.5">{profile.rating}</div>
+        <div className="text-3xl font-black text-gray-900 dark:text-white mb-0.5">
+          {profile.rating}
+        </div>
         <RatingBar rating={profile.rating} />
         <div className="mt-3 flex items-center justify-between text-sm">
-          <span className="font-semibold text-indigo-600 dark:text-indigo-400">{profile.badge}</span>
-          <span className="text-gray-500 dark:text-gray-400">{profile.solved} solved</span>
+          <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+            {profile.badge}
+          </span>
+          <span className="text-gray-500 dark:text-gray-400">
+            {profile.solved} solved
+          </span>
         </div>
         {profile.streak > 0 && (
           <div className="mt-2 text-xs text-orange-500 font-medium">
@@ -186,11 +234,17 @@ function ProfileCard({ profile, index }: { profile: typeof competitiveProgrammin
 
 export default function CodingProfiles() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
-  const [activeCert, setActiveCert] = useState<{ name: string; cert: string } | null>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [activeCert, setActiveCert] = useState<{
+    name: string;
+    cert: string;
+  } | null>(null);
 
   return (
-    <section id="competitive" className="section-padding bg-gray-50 dark:bg-gray-900/50">
+    <section
+      id="competitive"
+      className="section-padding bg-gray-50 dark:bg-gray-900/50"
+    >
       <div className="max-container mx-auto">
         <motion.div
           ref={ref}
@@ -199,12 +253,15 @@ export default function CodingProfiles() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest">Algorithms</span>
+          <span className="text-sm font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest">
+            Algorithms
+          </span>
           <h2 className="mt-3 text-4xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
             Competitive <span className="gradient-text">Programming</span>
           </h2>
           <p className="mt-4 text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-            Top percentile finishes in global competitive programming contests and online judges.
+            Top percentile finishes in global competitive programming contests
+            and online judges.
           </p>
         </motion.div>
 

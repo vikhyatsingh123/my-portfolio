@@ -40,7 +40,7 @@ export default function Footer() {
                 aria-label={label}
                 className="p-2 rounded-lg text-gray-400 dark:text-gray-600 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors"
               >
-                <Icon size={16} />
+                <Icon size={26} />
               </a>
             ))}
           </div>

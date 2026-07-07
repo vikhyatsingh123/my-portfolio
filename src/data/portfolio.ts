@@ -311,7 +311,7 @@ export const openSourcePrograms = [
     role: "Supervisor",
     years: ["2022"],
     description:
-      "Guided contributors and supervised project tracks across multiple editions of this community-driven open-source program.",
+      "Guided contributors and supervised project admins to tracks across multiple editions of this community-driven open-source program.",
     color: "from-orange-400 to-red-500",
     roleColor:
       "text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-950/40",
@@ -345,13 +345,13 @@ export const competitiveProgramming = {
     {
       name: "Google Kickstart",
       color: "from-blue-500 to-cyan-500",
-      cert: "kickstart.jpg",
+      cert: "kickstart.png",
       results: [
         {
           round: "Round H 2022",
           rank: 830,
-          participants: 9000,
-          percentile: 91,
+          participants: 30000,
+          percentile: 98,
         },
         {
           round: "Round E 2022",
@@ -364,7 +364,7 @@ export const competitiveProgramming = {
     {
       name: "Meta Hacker Cup",
       color: "from-blue-600 to-indigo-600",
-      cert: "hackercup.jpg",
+      cert: "hackercup.png",
       results: [
         {
           round: "Qualification Round 2022",
@@ -383,9 +383,17 @@ export const competitiveProgramming = {
     {
       name: "Access Denied Hackathon",
       color: "from-purple-500 to-pink-500",
-      cert: "hackathon.jpg",
+      cert: "hackathon.png",
       results: [
         { round: "VIT 2021", rank: 2, participants: 708, percentile: 99 },
+      ],
+    },
+    {
+      name: "ICPC",
+      color: "from-orange-500 to-red-500",
+      cert: "icpc.png",
+      results: [
+        { round: "ICPC 2021", rank: 13, participants: 2596, percentile: 99.5 },
       ],
     },
   ],
